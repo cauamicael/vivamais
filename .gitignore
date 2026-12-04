@@ -1,22 +1,54 @@
+# ===================================================================
+# VIVA+ — monorepo (api / app / banco)
+# ===================================================================
+
+# ---- Segredos / ambiente (NUNCA versionar) ----
+.env
+.env.local
+.env.*.local
+**/.env
+!**/.env.example
+*.pem
+*.key
+
 # ---- Node / Expo (app) ----
 node_modules/
 .expo/
+.expo-shared/
 dist/
 web-build/
+*.tgz
+.pnp.*
+.yarn/*
 npm-debug.*
-*.log
-
-# ---- Ambiente (não versionar segredos/local) ----
-.env
-app/.env
+yarn-debug.*
+yarn-error.*
 
 # ---- Java / Maven (api) ----
 target/
 *.class
+*.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+*.war
+hs_err_pid*
+
+# ---- Banco (dumps locais) ----
+*.dump
+*.sql.bak
+pgdata/
+
+# ---- Logs / temporários ----
+*.log
+logs/
+tmp/
+*.tmp
 
 # ---- Sistema operacional / editor ----
 .DS_Store
 Thumbs.db
+desktop.ini
 .idea/
 .vscode/
 *.iml
+*.swp
+*~
