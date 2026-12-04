@@ -1,0 +1,42 @@
+server:
+  port: 8090            # porta própria: permite rodar junto de outros projetos da turma
+
+spring:
+  application:
+    name: vivamais-api
+
+  datasource:
+    url: ${BANCO_URL:jdbc:postgresql://localhost:5432/vivamais}
+    username: ${BANCO_USUARIO:postgres}
+    password: ${BANCO_SENHA:postgres}
+
+  jpa:
+    hibernate:
+      ddl-auto: none    # o esquema é do banco, versionado pelo Flyway
+    properties:
+      hibernate:
+        default_schema: vivamais
+    open-in-view: false
+
+  flyway:
+    enabled: ${FLYWAY_ATIVO:true}
+    locations: classpath:db/migracoes
+    schemas: vivamais
+    default-schema: vivamais
+    baseline-on-migrate: true
+
+  jackson:
+    default-property-inclusion: non_null
+
+vivamais:
+  # Origens liberadas para o app e para ferramentas de teste.
+  origens-permitidas: ${ORIGENS:http://localhost:8081,http://localhost:19006,http://localhost:5173}
+  companhia:
+    # Retenção das posições de trajeto (LGPD). Ver descartar_pontos_antigos().
+    retencao-dias: ${RETENCAO_LOCALIZACAO_DIAS:7}
+    # Tolerância antes de marcar um aviso como não confirmado.
+    tolerancia-aviso-minutos: ${TOLERANCIA_AVISO:90}
+
+logging:
+  level:
+    br.edu.uninassau.vivamais: INFO

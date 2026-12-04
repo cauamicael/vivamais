@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "VIVA+",
+    "slug": "vivamais-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F7F9FC",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#123B6D"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": { "supportsTablet": true },
+    "android": { "adaptiveIcon": { "backgroundColor": "#123B6D" } },
+    "web": { "bundler": "metro" }
+  }
+}

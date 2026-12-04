@@ -1,0 +1,22 @@
+# ---- Node / Expo (app) ----
+node_modules/
+.expo/
+dist/
+web-build/
+npm-debug.*
+*.log
+
+# ---- Ambiente (não versionar segredos/local) ----
+.env
+app/.env
+
+# ---- Java / Maven (api) ----
+target/
+*.class
+
+# ---- Sistema operacional / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
